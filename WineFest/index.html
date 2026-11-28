@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Дигитален пътеводител за Дефиле Вино и гурме в Пловдив.">
+    <title>Дефиле Вино и гурме | Пловдив</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+ 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+   
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#home" class="logo">
+                <img src="images/Лого Дефиле вино и гурме.png" alt="Дефиле Вино и гурме - Пловдив" class="header-logo-img">
+            </a>
+
+            <nav class="main-nav" aria-label="Основна навигация">
+                <a href="#about">За фестивала</a>
+                <a href="#map-section">Карта</a>
+                <a href="#participants">Участници</a>
+                <a href="#vote">Гласувай</a>
+            </nav>
+        </div>
+    </header>
+
+  
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-label">✦ ПЛОВДИВ · СТАРИЯТ ГРАД · 8–10 МАЙ 2026</span>
+            <h1>Вкусът на Пловдив, събран в едно преживяване.</h1>
+            <p>
+                Открий света на българското вино, традиционната кухня и местните производители. 
+                Разгледай фестивалните локации и гласувай за своите фаворити.
+            </p>
+            <div class="hero-buttons">
+                <a href="#map-section" class="btn btn-primary">Разгледай картата →</a>
+                <a href="#participants" class="btn btn-outline">Открий участниците</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about-section" id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-label">ЗА ФЕСТИВАЛА</span>
+                <h2>Повече от фестивал. Пътешествие в света на вкусовете.</h2>
+                <p>
+                    „Дефиле Вино и гурме“ събира винопроизводители, кулинари и посетители в неповторимата 
+                    атмосфера на архитектурния резерват „Старинен Пловдив“.
+                </p>
+                <p>
+                    Разходи се из възрожденските къщи, дегустирай селектирани вина и опитай автентични 
+                    български деликатеси.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature">
+                        <strong>🍷 Вино</strong>
+                        <span>Местни изби</span>
+                    </div>
+                    <div class="feature">
+                        <strong>🧀 Гурме</strong>
+                        <span>Занаятчийски храни</span>
+                    </div>
+                    <div class="feature">
+                        <strong>🏛️ Култура</strong>
+                        <span>Старинен Пловдив</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image" role="img" aria-label="Дегустация на вино в Пловдив"></div>
+        </div>
+    </section>
+
+ 
+    <section class="map-section" id="map-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">НАМЕРИ СВОЯТА ПОСОКА</span>
+                <h2>Фестивална карта</h2>
+                <p>Избери локация от картата или списъка, за да видиш информация за обекта и изложителите в него.</p>
+            </div>
+
+            <div class="map-layout">
+                <div id="map" aria-label="Интерактивна карта на Стария град в Пловдив"></div>
+
+                <aside class="location-list">
+                    <h3>Локации</h3>
+                    <div id="location-list">
+                        <!-- Зарежда се от JS -->
+                    </div>
+
+                    <div id="location-detail" class="location-detail" aria-live="polite">
+                        <h3>Избери локация</h3>
+                        <p>Кликни върху маркер на картата или бутон от списъка, за да видиш детайли и участници.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="participants-section" id="participants">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">ОТКРИЙ НОВИ ВКУСОВЕ</span>
+                <h2>Участници и предложения</h2>
+                <p>Търси по име на винарна, продукт или филтрирай по категория.</p>
+            </div>
+
+        
+            <div class="filters">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Търси участник или продукт..."
+                    aria-label="Търси участник или продукт"
+                >
+
+                <select id="category-filter" aria-label="Филтрирай по категория">
+                    <option value="all">Всички категории</option>
+                    <option value="Вино">Вино</option>
+                    <option value="Гурме и ресторанти">Гурме и ресторанти</option>
+                    <option value="Месни деликатеси">Месни деликатеси</option>
+                    <option value="Мед и деликатеси">Мед и деликатеси</option>
+                    <option value="Ядки и снаксове">Ядки и снаксове</option>
+                </select>
+
+                <button id="clear-filters" class="clear-button" type="button">
+                    Изчисти филтрите ↺
+                </button>
+            </div>
+
+            <div id="participant-grid" class="participant-grid">
+                <!-- Зарежда се от JS -->
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="empty-state" class="empty-state" hidden>
+                <h3>🔎 Няма намерени резултати</h3>
+                <p>Не открихме участници, отговарящи на търсенето ти. Опитай с друга дума или изчисти филтрите.</p>
+                <button id="empty-clear" class="clear-button" type="button">
+                    Покажи всички участници
+                </button>
+            </div>
+
+            <p style="text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px;">
+                * Забележка: Разпределението по локации и описанията на участниците са примерни тестови данни за прототипа.
+            </p>
+        </div>
+    </section>
+
+  
+    <section class="vote-section" id="vote">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-label">ТВОЯТ ИЗБОР ИМА ЗНАЧЕНИЕ</span>
+                <h2>Гласувай за своя фаворит</h2>
+                <p>Подкрепи любимия си участник в тазгодишното издание на фестивала.</p>
+            </div>
+
+            <div class="vote-box">
+                <label for="vote-select">Избери участник от списъка:</label>
+                <select id="vote-select">
+                    <option value="">-- Избери фаворит --</option>
+                </select>
+
+                <button id="vote-button" class="btn btn-primary" type="button">
+                    Запази моя глас ♥
+                </button>
+
+                <p id="vote-message" class="vote-message" role="status" aria-live="polite"></p>
+
+                <button id="remove-vote" class="remove-vote" type="button" hidden>
+                    Отмени гласа си
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="partners-section" aria-label="Организатори и партньори">
+        <div class="container">
+            <span class="section-label" style="text-align: center;">ОРГАНИЗАТОРИ И ПАРТНЬОРИ</span>
+            <div class="partners-grid">
+                <img src="images/Лого Дефиле вино и гурме.png" alt="Дефиле Вино и гурме">
+                <img src="images\Съвет по туризъм.png">
+                <img src="images/Община Пловдив.png" alt="Община Пловдив">
+                <img src="images/Страия Пловдив.png" alt="Старинен Пловдив">
+            </div>
+        </div>
+    </section>
+
+  
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <h3>WINE & GOURMET</h3>
+                <p>Дигитален пътеводител · Старинен Пловдив · 8–10 май 2026 г.</p>
+            </div>
+            <a href="https://wineshowplovdiv.events/" target="_blank" rel="noopener noreferrer">
+                Официален сайт на фестивала ↗
+            </a>
+        </div>
+        <div class="footer-bottom">
+        </div>
+    </footer>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="javascript/data.js"></script>
+    <script src="javascript/app.js"></script>
+</body>
+</html>
